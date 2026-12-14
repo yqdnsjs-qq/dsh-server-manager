@@ -86,7 +86,7 @@ server-manager/
 | `group` | string | `default` | Free-form grouping for the panel. |
 | `tags` | string[] | `[]` | Free-form. |
 | `notes` | string | `""` | Free-form. |
-| `onepanel` | object | `{}` | `{ "url": "http://192.0.2.5:33333/" }` — optional deep link shown in the Docker board. |
+| `onepanel` | object | `{}` | `{ "url": "http://10.0.0.5:33333/" }` — optional deep link shown in the Docker board. |
 | `enabled` | boolean | true | Disabled entries are kept in the file but not loaded. |
 | `connectTimeoutMs` | number | 10000 | 500–120000. |
 | `commandTimeoutMs` | number | 60000 | 1s–24h. |

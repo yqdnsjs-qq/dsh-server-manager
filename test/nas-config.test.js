@@ -32,7 +32,7 @@ test('Synology defaults to DSM port 5000 and accepts a full base URL', () => {
     transport: 'synology',
     host: '192.0.2.10',
     baseUrl: 'https://192.0.2.10:5001/',
-    username: 'demo-user',
+    username: 'deploy',
     password: 'x',
   }).server;
   assert.equal(custom.baseUrl, 'https://192.0.2.10:5001');

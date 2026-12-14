@@ -303,7 +303,7 @@ window.__ModuleLoader__.load({
       "docker.upgrading": "正在升级 {name}…",
       "docker.service": "服务",
       "form.onepanel": "1Panel 入口地址",
-      "form.onepanelHint": "可选，例如 http://203.0.113.33:33333/entrance；留空则按检测到的端口生成。",
+      "form.onepanelHint": "可选，例如 http://203.0.113.10:33333/entrance；留空则按检测到的端口生成。",
       "pve.title": "PVE 虚拟化",
       "pve.readonly": "只读",
       "pve.version": "PVE {version}",
@@ -647,7 +647,7 @@ window.__ModuleLoader__.load({
       "docker.upgrading": "Upgrading {name}…",
       "docker.service": "Service",
       "form.onepanel": "1Panel entrance URL",
-      "form.onepanelHint": "Optional, e.g. http://203.0.113.33:33333/entrance. Leave empty to derive the URL from the detected port.",
+      "form.onepanelHint": "Optional, e.g. http://203.0.113.10:33333/entrance. Leave empty to derive the URL from the detected port.",
       "pve.title": "Proxmox VE",
       "pve.readonly": "Read-only",
       "pve.version": "PVE {version}",
@@ -1543,7 +1543,7 @@ window.__ModuleLoader__.load({
                   h("option", { value: "insecure" }, t("form.insecure")),
                 ),
               ),
-              field(t("form.onepanel"), h("input", { value: form.onepanelUrl, onChange: set("onepanelUrl"), placeholder: "http://203.0.113.33:33333/entrance" }), t("form.onepanelHint")),
+              field(t("form.onepanel"), h("input", { value: form.onepanelUrl, onChange: set("onepanelUrl"), placeholder: "http://203.0.113.10:33333/entrance" }), t("form.onepanelHint")),
             ),
         h("div", { className: "smx-form-grid is-wide" },
           field(t("form.notes"), h("textarea", { rows: 2, value: form.notes, onChange: set("notes") })),
@@ -3842,9 +3842,9 @@ window.__ModuleLoader__.load({
           ),
         );
 
-        ctx.slots.inject("main", function* () {
-          yield ctx.slots.register({ name: "main", key: PANEL_ID, locale: NS }, Dashboard);
-        });
+        ctx.slots.inject("main", () =>
+          ctx.slots.register({ name: "main", key: PANEL_ID, locale: NS }, Dashboard),
+        );
       },
     };
   },

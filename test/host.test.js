@@ -78,6 +78,9 @@ test('apply registers every tool and the panel route', async () => {
     assert.equal(routes[0].kind, 'prefix');
     assert.equal(routes[0].path, '/api/server-manager');
     assert.equal(typeof routes[0].handler, 'function');
+    assert.equal(typeof routes[0].auth, 'function');
+    assert.equal(routes[0].auth({ url: new URL('http://localhost/api/server-manager/logo') }), 'anonymous');
+    assert.equal(routes[0].auth({ url: new URL('http://localhost/api/server-manager/servers') }), 'required');
   } finally {
     for (const dispose of disposers) {
       if (typeof dispose === 'function') dispose();

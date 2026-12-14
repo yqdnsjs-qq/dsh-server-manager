@@ -62,12 +62,12 @@ test('buildOnePanelScript reads the root-only app-store database safely', () => 
 });
 
 test('parseOnePanelOutput maps apps and marks only newer catalog versions', () => {
-  const data = parseOnePanelOutput(makeOutput(), { host: '203.0.113.33', checkedAt: '2026-11-13T03:00:00Z' });
+  const data = parseOnePanelOutput(makeOutput(), { host: '203.0.113.10', checkedAt: '2026-11-13T03:00:00Z' });
   assert.equal(data.installed, true);
   assert.equal(data.dbPresent, true);
   assert.equal(data.version, 'v2.4.2');
   assert.equal(data.port, 33333);
-  assert.equal(data.webUrl, 'http://203.0.113.33:33333');
+  assert.equal(data.webUrl, 'http://203.0.113.10:33333');
   assert.equal(data.appCount, 2);
   assert.equal(data.updateCount, 1);
   assert.equal(data.runningCount, 1);

@@ -178,7 +178,7 @@ export function normalizeServer(raw, defaults = {}, options = {}) {
   const onepanelInput = input.onepanel && typeof input.onepanel === 'object' ? input.onepanel : {};
   const onepanelUrl = typeof onepanelInput.url === 'string' ? onepanelInput.url.trim() : '';
   if (onepanelUrl !== '' && !/^https?:\/\/[^\s]+$/i.test(onepanelUrl)) {
-    errors.push('onepanel.url must be an http(s) URL, for example "http://203.0.113.33:33333/entrance"');
+    errors.push('onepanel.url must be an http(s) URL, for example "http://203.0.113.10:33333/entrance"');
   }
 
   const policy = normalizePolicy(input.policy, input);

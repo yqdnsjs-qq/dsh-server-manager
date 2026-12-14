@@ -8,7 +8,7 @@ test('normalizeServer accepts a QNAP web transport', () => {
     name: 'QNAP',
     transport: 'qnap',
     host: '203.0.113.28',
-    username: 'demo-user',
+    username: 'deploy',
     password: 'secret',
     baseUrl: 'http://203.0.113.28:88/',
   });

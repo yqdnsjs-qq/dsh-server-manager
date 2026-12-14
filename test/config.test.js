@@ -126,7 +126,7 @@ test('fromLegacy maps the old .dsh-server.json shape', () => {
   const entries = fromLegacy({
     default: 'lan',
     servers: {
-      lan: { host: '203.0.113.33', username: 'deploy', password: 'pw', auth: 'password' },
+      lan: { host: '203.0.113.10', username: 'codex', password: 'pw', auth: 'password' },
     },
   });
   assert.equal(entries.length, 1);

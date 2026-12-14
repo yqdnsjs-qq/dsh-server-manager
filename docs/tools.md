@@ -192,7 +192,7 @@ fnOS to 5666; QNAP defaults to 88.
 Examples:
 
 ```json
-{"action":"add","server":{"name":"staging","host":"192.0.2.5","username":"ubuntu",
+{"action":"add","server":{"name":"staging","host":"10.0.0.5","username":"ubuntu",
   "auth":"key","privateKeyPath":"~/.ssh/id_ed25519","group":"staging","readOnly":true}}
 ```
 

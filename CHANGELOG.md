@@ -4,6 +4,32 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project adheres to
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.0.8] — 2026-12-14
+
+### Fixed
+
+- DSH 0.3 client page registration: register the `main` slot with a plain factory instead of a generator, so the Server Deck page opens from the left navigation entry.
+- WebServer routes now use the DSH 0.3 auth contract, so the dashboard API no longer returns 403 after upgrading.
+
+### Changed
+
+- Declared support for the DSH `0.3.0` line (tested on `0.3.0-rc.1`).
+
+## [1.0.7] — 2026-12-14
+
+### Fixed
+
+- Restored the dashboard on DSH 0.3.0-rc.1. WebServer routes now use
+  `auth: 'required'` with an anonymous exception for the plugin icon instead of
+  the removed `connection.requestRejection` API, which made every API request
+  return 403.
+- The panel host half no longer injects the removed `connection` service.
+
+### Changed
+
+- Declared compatibility with DSH `0.3.0-rc.1`.
+- 101 tests (same count; route-auth assertions added).
+
 ## [1.0.6] — 2026-11-17
 
 ### Fixed
@@ -128,7 +154,7 @@ First public release.
 - Proxmox VE card: read-only VM/CT inventory (state, CPU, memory, disk, uptime), node and storage
   capacity, and a jump to the PVE console. Power actions remain in PVE.
 - Proxmox VE update alerts: pending apt packages per node, security count, last-checked time, and an
-  explicit **Check updates** action that runs `pvesh create …/apt/update` with a 180-second timeout.
+  explicit **Check updates** action that runs `pvesh create —apt/update` with a 180-second timeout.
 - 1Panel app-store board: installed apps with current/latest version, update flag, status and
   container, read from the local `agent.db` in read-only mode with a `sudo` fallback.
 - `<dataDir>/secrets.env` fallback for `env:` references: loaded at startup, never overrides real
@@ -138,7 +164,7 @@ First public release.
   drops the whole SSH session instead of leaving a channel open, so a slow host cannot exhaust
   sshd's `MaxSessions` and lock out later probes. The Docker deck polls every 10 seconds and skips
   overlapping requests.
-- The sidebar entry is now labelled **服务器监控管理** (Server Deck); all panel text follows the
+- The sidebar entry is now labelled **鏈嶅姟鍣ㄧ洃鎺х鐞?* (Server Deck); all panel text follows the
   active DSH locale.
 - Tests for the Docker script/parser, lifecycle commands, compose upgrade validation, the PVE
   parser and update refresh, the 1Panel app database reader and version comparison, the local env

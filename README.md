@@ -60,7 +60,7 @@ dsh plugin --profile web add dsh-server-manager
 
 Restart or refresh the DSH window, then open **服务器监控管理** (Server Deck) in the left sidebar (next to Plugins, Automation tasks and Self-media workspace).
 
-> Requires DSH ≥ 0.2.1 and Node.js ≥ 20.
+> Requires DSH ≥ 0.2.1 and Node.js ≥ 20. DSH 0.3.0 is supported (tested on `0.3.0-rc.1`).
 
 The plugin has **no runtime npm dependencies**: `ssh2` is pre-bundled to ESM at release time, so
 there are no install scripts, no native build, and no compiler needed. If you install from a source
@@ -175,7 +175,7 @@ See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Compatibility
 
-Tested against the DSH desktop `0.2.2-rc.x` line on Windows 11 with an Ubuntu 24.04 target (password auth), including deploy, rollback and file transfer. Key and SSH-agent auth use the same `ssh2` paths; macOS/Linux hosts should work but are less exercised — please report issues.
+Supports DSH `0.2.1` and newer, including the DSH `0.3.0` line (tested on `0.3.0-rc.1`). Tested on Windows 11 with an Ubuntu 24.04 target (password auth), including deploy, rollback and file transfer. Key and SSH-agent auth use the same `ssh2` paths; macOS/Linux hosts should work but are less exercised — please report issues.
 
 ## License
 

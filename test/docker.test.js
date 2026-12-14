@@ -114,14 +114,14 @@ test('published ports become browser URLs and skip loopback bindings', () => {
 
   const urls = webUrlsForPorts(
     '0.0.0.0:3000->8080/tcp, 127.0.0.1:9999->9999/tcp, 0.0.0.0:8443->443/tcp',
-    '203.0.113.33',
+    '203.0.113.10',
   );
   assert.deepEqual(urls.map(item => item.url), [
-    'https://203.0.113.33:8443',
-    'http://203.0.113.33:3000',
+    'https://203.0.113.10:8443',
+    'http://203.0.113.10:3000',
   ]);
   assert.equal(urls[0].secure, true);
-  assert.deepEqual(webUrlsForPorts('80/tcp', '203.0.113.33'), []);
+  assert.deepEqual(webUrlsForPorts('80/tcp', '203.0.113.10'), []);
 
   const data = parseDockerOutput([
     psLine({
@@ -132,8 +132,8 @@ test('published ports become browser URLs and skip loopback bindings', () => {
       Image: 'nginx:alpine',
       Ports: '0.0.0.0:3000->80/tcp',
     }),
-  ].join('\n'), { host: '203.0.113.33' });
-  assert.equal(data.containers[0].webUrl, 'http://203.0.113.33:3000');
+  ].join('\n'), { host: '203.0.113.10' });
+  assert.equal(data.containers[0].webUrl, 'http://203.0.113.10:3000');
   assert.equal(data.containers[0].webUrls.length, 1);
 });
 
@@ -157,11 +157,11 @@ test('compose frontends borrow their project proxy URL when they publish no port
     }),
     'SM_LABELS=/dify-nginx-1 {"com.docker.compose.project":"dify","com.docker.compose.service":"nginx"}',
     'SM_LABELS=/dify-web-1 {"com.docker.compose.project":"dify","com.docker.compose.service":"web"}',
-  ].join('\n'), { host: '203.0.113.33' });
+  ].join('\n'), { host: '203.0.113.10' });
   const web = data.containers.find(item => item.name === 'dify-web-1');
-  assert.equal(web.webUrl, 'http://203.0.113.33:8080');
+  assert.equal(web.webUrl, 'http://203.0.113.10:8080');
   const worker = data.containers.find(item => item.name === 'dify-nginx-1');
-  assert.equal(worker.webUrl, 'http://203.0.113.33:8080');
+  assert.equal(worker.webUrl, 'http://203.0.113.10:8080');
 });
 
 test('parseDockerOutput marks 1Panel installed from presence marker alone', () => {

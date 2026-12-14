@@ -36,13 +36,6 @@ async function readJson(req, limit = MAX_BODY) {
   }
 }
 
-/** Fail closed: requests are only served when the connection service accepts them. */
-function rejectionStatus(ctx, req) {
-  const connection = ctx.get('connection');
-  if (typeof connection?.requestRejection !== 'function') return 403;
-  return connection.requestRejection({ headers: req.headers });
-}
-
 function statusFor(error) {
   if (error instanceof PolicyError) return 403;
   if (error instanceof ConfigError) return 400;
@@ -84,11 +77,6 @@ export function registerRoutes(ctx, manager) {
 
   const handle = async (req, res, fn) => {
     try {
-      const rejection = rejectionStatus(ctx, req);
-      if (rejection !== undefined && rejection !== null) {
-        json(res, typeof rejection === 'number' ? rejection : 403, { error: 'forbidden' });
-        return;
-      }
       const result = await fn();
       json(res, 200, result);
     } catch (error) {
@@ -111,16 +99,12 @@ export function registerRoutes(ctx, manager) {
   return webServer.register({
     kind: 'prefix',
     path: API,
+    auth: request => (request.url.pathname === `${API}/logo` ? 'anonymous' : 'required'),
     handler: async (req, res) => {
       const url = new URL(req.url ?? '/', 'http://localhost');
       const route = url.pathname.slice(API.length) || '/';
 
       if (req.method === 'GET' && route === '/logo') {
-        const rejection = rejectionStatus(ctx, req);
-        if (rejection !== undefined && rejection !== null) {
-          json(res, typeof rejection === 'number' ? rejection : 403, { error: 'forbidden' });
-          return;
-        }
         try {
           const data = readFileSync(new URL('../icon.png', import.meta.url));
           res.statusCode = 200;

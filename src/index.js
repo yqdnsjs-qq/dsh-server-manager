@@ -47,7 +47,7 @@ export function apply(ctx, config = {}) {
 
   if (config.panel !== false) {
     ctx.effect(
-      () => ctx.inject(['webServer', 'connection'], routeCtx => registerRoutes(routeCtx, manager)),
+      () => ctx.inject(['webServer'], routeCtx => registerRoutes(routeCtx, manager)),
       'server-manager: panel routes',
     );
   }
